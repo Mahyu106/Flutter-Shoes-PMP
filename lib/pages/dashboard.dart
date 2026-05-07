@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../widgets/auto_carousel.dart';
 import '../widgets/menu_grid.dart';
+import '../widgets/drawer.dart';
+import 'login_page.dart';
 
 class Dashboard extends StatelessWidget {
   const Dashboard({super.key});
@@ -19,6 +21,17 @@ class Dashboard extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppTheme.black,
+      drawer: AppDrawer(
+      onHome: () { /* scroll ke atas */ },
+      onProfile: () { /* navigate ke profil */ },
+      onLogout: () {
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (_) => const LoginPage()),
+          (route) => false,
+        );
+      },
+    ),
       body: CustomScrollView(
         slivers: [
           // App Bar
@@ -26,9 +39,11 @@ class Dashboard extends StatelessWidget {
             pinned: true,
             backgroundColor: AppTheme.black,
             elevation: 0,
-            leading: IconButton(
+            leading: Builder(
+              builder: (context) => IconButton(
               icon: const Icon(Icons.menu_rounded, color: AppTheme.white),
-              onPressed: () {},
+              onPressed: () => Scaffold.of(context).openDrawer(),
+            ),
             ),
             title: const Text(
               'YU SHOES',
@@ -85,7 +100,7 @@ class Dashboard extends StatelessWidget {
                             ),
                           ),
                           const Text(
-                            'Lukman 🖤',
+                            'Mahyu',
                             style: TextStyle(
                               color: AppTheme.white,
                               fontSize: 22,

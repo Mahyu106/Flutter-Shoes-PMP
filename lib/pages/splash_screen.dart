@@ -257,7 +257,7 @@ class _SplashScreenState extends State<SplashScreen>
                                 end: Alignment.bottomRight,
                               ).createShader(bounds),
                               child: const Text(
-                                'SOLE',
+                                'YU SHOES',
                                 style: TextStyle(
                                   fontSize: 56,
                                   fontWeight: FontWeight.w900,
@@ -436,17 +436,17 @@ class _ShoePainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    // Sole
-    final solePaint = Paint()
+    // Yu
+    final YuPaint = Paint()
       ..color = const Color(0xFFE8D5A3)
       ..style = PaintingStyle.fill;
-    final solePath = Path()
+    final YuPath = Path()
       ..moveTo(w * 0.08, h * 0.73)
       ..quadraticBezierTo(w * 0.04, h * 0.84, w * 0.18, h * 0.88)
       ..lineTo(w * 0.82, h * 0.88)
       ..quadraticBezierTo(w * 0.97, h * 0.85, w * 0.94, h * 0.75)
       ..close();
-    canvas.drawPath(solePath, solePaint);
+    canvas.drawPath(YuPath, YuPaint);
 
     // Upper body
     final upperPaint = Paint()
@@ -470,7 +470,7 @@ class _ShoePainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..strokeCap = StrokeCap.round;
     canvas.drawPath(upperPath, outlinePaint);
-    canvas.drawPath(solePath, outlinePaint);
+    canvas.drawPath(YuPath, outlinePaint);
 
     // Lace panel
     final lacePanelPaint = Paint()

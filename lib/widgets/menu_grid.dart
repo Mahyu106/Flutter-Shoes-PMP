@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme/app_theme.dart';
+import '../../theme/app_theme.dart';
 
 class MenuItem {
   final String label;
@@ -25,49 +25,49 @@ class MenuGrid extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
-        crossAxisSpacing: 12,
         mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
         childAspectRatio: 1,
       ),
       itemCount: items.length,
       itemBuilder: (context, index) {
         final item = items[index];
-        return _MenuCard(item: item);
+        return MenuCard(item: item);
       },
     );
   }
 }
 
-class _MenuCard extends StatefulWidget {
+class MenuCard extends StatefulWidget {
   final MenuItem item;
-  const _MenuCard({required this.item});
+  const MenuCard({required this.item});
 
   @override
-  State<_MenuCard> createState() => _MenuCardState();
+  State<MenuCard> createState() => _MenuCardState();
 }
 
-class _MenuCardState extends State<_MenuCard> {
-  bool _pressed = false;
+class _MenuCardState extends State<MenuCard> {
+  bool _Pressed = false;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
+      onTapDown: (_) => setState(() => _Pressed = true),
       onTapUp: (_) {
-        setState(() => _pressed = false);
+        setState(() => _Pressed = false);
         widget.item.onTap?.call();
       },
-      onTapCancel: () => setState(() => _pressed = false),
+      onTapCancel: () => setState(() => _Pressed = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 120),
         decoration: BoxDecoration(
-          color: _pressed ? AppTheme.mediumGrey : AppTheme.darkGrey,
+          color: _Pressed ? AppTheme.mediumGrey : AppTheme.darkGrey,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: _pressed
+            color: _Pressed
                 ? AppTheme.accent.withOpacity(0.3)
-                : AppTheme.white.withOpacity(0.06),
-            width: 1,
+                :AppTheme.white.withOpacity(0.06),
+                width: 1,
           ),
         ),
         child: Column(
@@ -80,11 +80,7 @@ class _MenuCardState extends State<_MenuCard> {
                 color: AppTheme.mediumGrey,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                widget.item.icon,
-                color: AppTheme.accent,
-                size: 20,
-              ),
+              child: Icon(widget.item.icon, color: AppTheme.accent, size: 20),
             ),
             const SizedBox(height: 8),
             Text(
@@ -103,3 +99,7 @@ class _MenuCardState extends State<_MenuCard> {
     );
   }
 }
+
+  
+
+  

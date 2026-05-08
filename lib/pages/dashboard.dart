@@ -100,7 +100,7 @@ class Dashboard extends StatelessWidget {
                             ),
                           ),
                           const Text(
-                            'Mahyu',
+                            'Wahyu',
                             style: TextStyle(
                               color: AppTheme.white,
                               fontSize: 22,

@@ -75,7 +75,7 @@ class AppDrawer extends StatelessWidget {
 
                 // Name
                 const Text(
-                  'Lukman',
+                  'Wahyu',
                   style: TextStyle(
                     color: AppTheme.white,
                     fontSize: 17,
@@ -87,7 +87,7 @@ class AppDrawer extends StatelessWidget {
 
                 // Email
                 Text(
-                  'lukman@sole.id',
+                  'Wahyu@YuShoes.id',
                   style: TextStyle(
                     color: AppTheme.lightGrey,
                     fontSize: 12,
@@ -201,7 +201,7 @@ class AppDrawer extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'SOLE',
+                  'YU SHOES',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w900,
